@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Add pet for {{ owner.first_name }} {{ owner.last_name }}</h1>
+<form method="post" enctype="multipart/form-data">
+  <label>Name <input name="name" required></label>
+  <label>Species
+    <select name="species"><option>dog</option><option>cat</option><option>bird</option><option>other</option></select>
+  </label>
+  <label>Birth date <input type="date" name="birth_date"></label>
+  <label>Photo <input type="file" name="photo" accept="image/*"></label>
+  <button>Save</button>
+</form>
+{% endblock %}

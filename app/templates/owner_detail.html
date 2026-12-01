@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ owner.first_name }} {{ owner.last_name }}</h1>
+<p>{{ owner.city }} · {{ owner.phone }}</p>
+<h2>Pets <a class="btn" href="{{ url_for('pet_new', owner_id=owner.id) }}">+ Add pet</a></h2>
+<ul class="cards">
+  {% for p in pets %}
+  <li>
+    {% if p.photo %}<img src="{{ url_for('uploads', filename=p.photo) }}" alt="{{ p.name }}">{% endif %}
+    <a href="{{ url_for('pet_detail', pet_id=p.id) }}">{{ p.name }}</a> ({{ p.species }})
+  </li>
+  {% else %}<li>No pets yet.</li>{% endfor %}
+</ul>
+{% endblock %}

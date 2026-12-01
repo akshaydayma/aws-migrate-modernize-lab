@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ pet.name }} <small>({{ pet.species }})</small></h1>
+<p>Owner: <a href="{{ url_for('owner_detail', owner_id=pet.owner_id) }}">{{ pet.first_name }} {{ pet.last_name }}</a>
+   {% if pet.birth_date %}· Born {{ pet.birth_date }}{% endif %}</p>
+{% if pet.photo %}<img class="photo" src="{{ url_for('uploads', filename=pet.photo) }}" alt="{{ pet.name }}">{% endif %}
+<h2>Visits</h2>
+<table>
+  <tr><th>Date</th><th>Description</th></tr>
+  {% for v in visits %}<tr><td>{{ v.visit_date }}</td><td>{{ v.description }}</td></tr>
+  {% else %}<tr><td colspan="2">No visits yet.</td></tr>{% endfor %}
+</table>
+<h3>Add visit</h3>
+<form method="post" action="{{ url_for('visit_new', pet_id=pet.id) }}" class="inline">
+  <input type="date" name="visit_date" required>
+  <input name="description" placeholder="Description" required size="40">
+  <button>Add</button>
+</form>
+{% endblock %}
